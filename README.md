@@ -217,25 +217,16 @@ bash run_scripts/sharedCamTrajectory.sh realestate10k-to-iphone
 - The interface removes the *pose-estimation stage* (residual generator deviation: ATE ≈ 0.021 m, angular 1.3°), yielding **+0.88 dB PSNR** over DUSt3R-estimated poses.
 
 ## Citation
-If you find this project useful for your research, please cite:
+If you find this project useful for your research, please cite the published version:
 
-```
+```bibtex
 @article{camloop4d2026,
-  title   = {CamLoop4D: Controllable 4D Scene Generation by Closing the Camera Loop between Generation and Reconstruction},
+  title   = {{CamLoop4D}: Controllable {4D} Scene Generation by Closing the
+             Camera Loop between Generation and Reconstruction},
   author  = {Li, Hao and Chen, Junhao},
-  journal = {Computer Graphics Forum (Pacific Graphics 2026)},
-  volume  = {45},
-  number  = {7},
-  year    = {2026}
-}
-```
-
-The reconstruction stage builds upon (base method):
-```
-@inproceedings{som2024,
-  title     = {Shape of Motion: 4D Reconstruction from a Single Video},
-  author    = {Wang, Qianqian and Ye, Vickie and Gao, Hang and Zeng, Weijia and Austin, Jake and Li, Zhengqi and Kanazawa, Angjoo},
-  journal   = {arXiv preprint arXiv:2407.13764},
-  year      = {2024}
+  journal = {Computer Graphics Forum},
+  year    = {2026},
+  pages   = {e70621},
+  doi     = {10.1111/cgf.70621}
 }
 ```
