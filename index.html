@@ -392,6 +392,44 @@
       videos.forEach(function (v) { v.play().catch(function () {}); });
     });
 
+    // Phase-lock each pair (generated video / 4D reconstruction).
+    // Both clips follow the same camera trajectory but were encoded with
+    // different durations and frame rates, so each one would loop on its own
+    // clock and drift apart. Match the reconstruction's playback rate to the
+    // generated clip, then re-align on normalized time.
+    document.addEventListener('DOMContentLoaded', function () {
+      var pairs = Array.prototype.map.call(
+        document.querySelectorAll('.video-pair'), function (p) {
+          var v = p.querySelectorAll('video');
+          return v.length === 2 ? { gen: v[0], rec: v[1] } : null;
+        }).filter(Boolean);
+
+      function matchRate(p) {
+        var g = p.gen, r = p.rec;
+        if (!(g.duration > 0) || !(r.duration > 0)) return;
+        r.playbackRate = Math.min(4, Math.max(0.25, r.duration / g.duration));
+      }
+
+      pairs.forEach(function (p) {
+        p.gen.addEventListener('loadedmetadata', function () { matchRate(p); });
+        p.rec.addEventListener('loadedmetadata', function () { matchRate(p); });
+      });
+
+      // Safety net: correct any residual drift on normalized timeline position.
+      setInterval(function () {
+        pairs.forEach(function (p) {
+          var g = p.gen, r = p.rec;
+          if (g.paused || r.paused) return;
+          if (g.readyState < 2 || r.readyState < 2) return;
+          if (!(g.duration > 0) || !(r.duration > 0)) return;
+          var d = Math.abs(g.currentTime / g.duration - r.currentTime / r.duration);
+          if (d > 0.02) {
+            try { r.currentTime = (g.currentTime / g.duration) * r.duration; } catch (e) {}
+          }
+        });
+      }, 250);
+    });
+
     // Copy BibTeX to clipboard
     document.addEventListener('DOMContentLoaded', function () {
       var btn = document.getElementById('copy-bib');
