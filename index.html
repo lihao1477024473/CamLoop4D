@@ -113,8 +113,13 @@
           CamLoop4D: Controllable 4D Scene Generation by Closing the
           Camera Loop between Generation and Reconstruction
         </h2>
-        <p class="paper-sub">Supplementary Material</p>
-<p class="paper-sub" style="margin-top:-6px">H. Li<sup>1</sup>, J. Chen<sup>2</sup> &middot; <sup>1</sup>Independent Researcher &middot; <sup>2</sup>Tsinghua University &middot; Pacific Graphics 2026 (CGF Journal Track)</p>
+        <p class="paper-sub">Supplementary Material for the published paper</p>
+<p class="paper-sub" style="margin-top:-6px">H. Li<sup>1</sup>, J. Chen<sup>2</sup> &middot; <sup>1</sup>Independent Researcher &middot; <sup>2</sup>Tsinghua University</p>
+        <p class="paper-sub" style="margin-top:-2px">
+          <em>Computer Graphics Forum</em>, 2026, e70621 &middot; Pacific Graphics 2026 (CGF Journal Track)
+          &middot; <a href="https://doi.org/10.1111/cgf.70621" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">doi:10.1111/cgf.70621</a>
+          &middot; <a href="https://arxiv.org/abs/2612.08009" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">arXiv:2612.08009 [cs.GR]</a>
+        </p>
         <p class="hero-desc">
           CamLoop4D couples a camera-conditioned video diffusion model with a 4D Gaussian
           reconstructor through one shared Pl&uuml;cker trajectory tensor, removing the fragile
@@ -123,7 +128,10 @@
           rendering (right) produced under the same shared trajectory, on a single RTX&nbsp;3090.
         </p>
         <div class="hero-links">
-          <a class="btn btn-primary" href="paper1170_CRC_supp.pdf" target="_blank" rel="noopener">&#128196; Appendix PDF</a>
+          <a class="btn btn-primary" href="https://doi.org/10.1111/cgf.70621" target="_blank" rel="noopener">&#128196; Paper (CGF &middot; DOI)</a>
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2612.08009" target="_blank" rel="noopener">&#128206; arXiv:2612.08009</a>
+          <a class="btn" href="https://github.com/lihao1477024473/CamLoop4D" target="_blank" rel="noopener">&#128187; Code</a>
+          <a class="btn" href="paper1170_CRC_supp.pdf" target="_blank" rel="noopener">&#128196; Appendix PDF</a>
           <a class="btn" href="#demos">&#9654; Video Results</a>
           <a class="btn" href="#logs">&#128202; Per-Scene Metrics</a>
         </div>
@@ -333,9 +341,37 @@
           </p>
         </article>
       </section>
+
+      <div class="section-head" id="cite">
+        <h2>Citation</h2>
+        <p>If you find this work useful, please cite the published version.</p>
+      </div>
+
+      <section class="demos" style="display:block; padding-bottom:48px;">
+        <article class="demo-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <span style="font-size:13px; color:var(--muted);">BibTeX &middot; <em>Computer Graphics Forum</em>, 2026, e70621</span>
+            <button id="copy-bib" class="btn" type="button" style="cursor:pointer; font-family:inherit; padding:6px 14px; font-size:13px;">&#128203; Copy</button>
+          </div>
+          <pre style="margin:0; padding:14px; border-radius:var(--radius-sm); background:#0d1117; border:1px solid var(--border); overflow-x:auto; font-size:12.5px; line-height:1.55; color:var(--text);"><code id="bib-code">@article{camloop4d2026,
+  title   = {{CamLoop4D}: Controllable {4D} Scene Generation by Closing the
+             Camera Loop between Generation and Reconstruction},
+  author  = {Li, Hao and Chen, Junhao},
+  journal = {Computer Graphics Forum},
+  year    = {2026},
+  pages   = {e70621},
+  doi     = {10.1111/cgf.70621}
+}</code></pre>
+        </article>
+      </section>
     </main>
 
     <footer class="site-footer">
+      <p style="margin-bottom:10px">
+        Published in <em>Computer Graphics Forum</em> (Pacific Graphics 2026 special issue), 2026, article e70621.
+        &middot; <a href="https://doi.org/10.1111/cgf.70621" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">doi:10.1111/cgf.70621</a>
+        &middot; <a href="https://arxiv.org/abs/2612.08009" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">arXiv:2612.08009</a>
+      </p>
       <p>Supplementary Material. This page is fully self-contained with no external dependencies.</p>
     </footer>
   </div>
@@ -356,6 +392,35 @@
       }, { threshold: 0.15 });
       videos.forEach(function (v) { observer.observe(v); });
       videos.forEach(function (v) { v.play().catch(function () {}); });
+    });
+
+    // Copy BibTeX to clipboard
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('copy-bib');
+      var code = document.getElementById('bib-code');
+      if (!btn || !code) return;
+      btn.addEventListener('click', function () {
+        var text = code.innerText;
+        var done = function (ok) {
+          btn.innerHTML = ok ? '&#10003; Copied' : '&#10007; Failed';
+          setTimeout(function () { btn.innerHTML = '&#128203; Copy'; }, 1800);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          // file:// fallback
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        }
+      });
     });
   </script>
 </body>
